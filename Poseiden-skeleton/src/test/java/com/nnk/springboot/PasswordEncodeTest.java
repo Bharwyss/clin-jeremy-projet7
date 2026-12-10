@@ -1,24 +1,20 @@
 package com.nnk.springboot;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.test.context.junit4.SpringRunner;
 
-/**
- * Created by Khang Nguyen.
- * Email: khang.nguyen@banvien.com
- * Date: 09/03/2019
- * Time: 11:26 AM
- */
-@RunWith(SpringRunner.class)
-@SpringBootTest
-public class PasswordEncodeTest {
+import static org.junit.jupiter.api.Assertions.*;
+
+class PasswordEncodeTest {
+
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+
     @Test
-    public void testPassword() {
-        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-        String pw = encoder.encode("123456");
-        System.out.println("[ "+ pw + " ]");
+    void encode_shouldProduceHashMatchingRawPassword() {
+        String hash = encoder.encode("123456");
+
+        assertNotEquals("123456", hash);
+        assertTrue(encoder.matches("123456", hash));
+        assertFalse(encoder.matches("wrong", hash));
     }
 }
